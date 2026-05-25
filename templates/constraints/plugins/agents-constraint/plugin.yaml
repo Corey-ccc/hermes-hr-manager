@@ -1,0 +1,28 @@
+name: hr-manager-agents-constraint
+version: 2.0.0
+description: Hermes人事经理 - AGENTS.md集中约束Plugin v2（pre_tool_call模式）
+author: hermes-hr-manager
+priority: 1000
+
+hooks:
+  - event: pre_tool_call
+    handler: handle_pre_tool_call
+    description: AGENTS.md文件访问权限校验（按tool_name过滤+路径匹配）
+
+config_schema:
+  enabled:
+    type: boolean
+    default: true
+    description: 是否启用AGENTS.md约束
+  blocked_keys:
+    type: array
+    items:
+      type: string
+    default: []
+    description: 禁止读取/修改的AGENTS.md键列表
+  allow_custom_agents_md:
+    type: boolean
+    default: true
+    description: 是否允许Profile自定义AGENTS.md
+
+dependencies: []

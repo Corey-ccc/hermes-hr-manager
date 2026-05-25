@@ -1,0 +1,28 @@
+{
+  "template_name": "default",
+  "template_description": "普通Profile默认模板 - 最严格的安全约束",
+  "created_at": "2026-05-21",
+  "skill_constraints": {
+    "enabled": true,
+    "whitelist": [],
+    "blacklist": [
+      "memory-vault",
+      "token-optimize",
+      "web-search"
+    ]
+  },
+  "path_constraints": {
+    "enabled": true,
+    "allowed_paths": [
+      "/tmp/**",
+      "/home/*/.hermes/profiles/{profile_name}/**",
+      "/home/*/projects/{profile_name}/**"
+    ],
+    "denied_paths": [
+      "/home/*/.hermes/**",
+      "/home/*/projects/hermes-hr-manager/**",
+      "/etc/**",
+      "/root/**"
+    ]
+  }
+}

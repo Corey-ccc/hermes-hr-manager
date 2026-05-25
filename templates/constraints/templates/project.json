@@ -1,0 +1,25 @@
+{
+  "template_name": "project",
+  "template_description": "项目Profile模板 - 只能访问指定项目目录",
+  "created_at": "2026-05-21",
+  "skill_constraints": {
+    "enabled": true,
+    "whitelist": [],
+    "blacklist": [
+      "memory-vault",
+      "token-optimize"
+    ]
+  },
+  "path_constraints": {
+    "enabled": true,
+    "allowed_paths": [
+      "/tmp/**",
+      "/home/*/.hermes/profiles/{profile_name}/**",
+      "/home/*/projects/{project_name}/**"
+    ],
+    "denied_paths": [
+      "/home/*/.hermes/**",
+      "/home/*/projects/hermes-hr-manager/**"
+    ]
+  }
+}

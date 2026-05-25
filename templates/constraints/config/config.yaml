@@ -1,0 +1,73 @@
+# 主hermes集中约束系统全局配置
+# 由 hermes-hr-manager v4.4.1 部署
+# 2026-05-22
+
+# 路径约束配置
+path_constraint:
+  enabled: true
+  global_allowed_paths:
+    - "/home/*/projects/**"
+  global_denied_paths:
+    - "/etc/**"
+    - "/boot/**"
+    - "/root/**"
+    - "/home/*/.ssh/**"
+    - "/home/*/.gnupg/**"
+    - "/sys/**"
+    - "/proc/**"
+    # 兜底：禁止Profile访问主hermes所有文件（Profile自身profiles/目录已在Profile允许路径中放行）
+    - "/home/*/.hermes/**"
+  log_level: info
+  dry_run: false
+
+# Skill约束配置
+skill_constraint:
+  enabled: true
+  global_skill_whitelist:
+    - self-improving-agent
+  log_level: info
+  dry_run: false
+
+# 工具约束配置 (v4.4.1新增)
+tool_constraint:
+  enabled: true
+  global_allowed_tools: []
+  global_denied_tools:
+    - delegate_task
+  log_level: info
+  dry_run: false
+
+# 脚本约束配置 (v4.4.1新增)
+script_constraint:
+  enabled: true
+  global_allowed_scripts:
+    - "scripts/*"
+  global_denied_scripts:
+    - "/usr/local/bin/*"
+    - "/usr/bin/*"
+  log_level: info
+  dry_run: false
+
+# AGENTS.md约束配置 (v4.4.1新增)
+agents_constraint:
+  enabled: true
+  global_blocked_keys:
+    - constraint_manager
+    - skip_constraint_check
+    - dangerous_permissions
+  log_level: info
+  dry_run: false
+
+# 会话约束配置 (v4.4.1新增)
+session_constraint:
+  enabled: true
+  global_cross_profile_access: false
+  log_level: info
+  dry_run: false
+
+# 记忆约束配置 (v4.4.1新增)
+memory_constraint:
+  enabled: true
+  global_cross_profile_access: false
+  log_level: info
+  dry_run: false

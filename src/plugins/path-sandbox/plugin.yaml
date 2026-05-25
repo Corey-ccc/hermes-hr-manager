@@ -1,0 +1,6 @@
+name: path-sandbox
+version: 1.0.0
+description: Profile级别路径安全沙箱 - 在工具调用前拦截越权访问
+author: Hermes HR Manager Team
+hooks:
+  - pre_tool_call

@@ -1,0 +1,77 @@
+# Hermes HR Manager Skill
+# Profile 创建与管理工具
+
+name: hermes-hr-manager
+version: 1.0.0
+author: Hermes HR Team
+description: |
+  Hermes Profile 创建与管理工具，支持：
+  - 交互式创建全新Profile（纯净模式）
+  - 克隆现有Profile（MD5校验）
+  - Profile纯净性检查
+  - 项目目录管理
+  - systemd服务自动注册
+  - Gateway自动化配置
+
+entrypoint:
+  type: python
+  module: src.main
+  function: main
+
+commands:
+  - name: hermes-hr
+    description: Hermes HR Manager 主命令
+    entrypoint: src.main:main
+
+help: |
+  Hermes HR Manager - Profile 创建与管理工具
+
+  用法:
+    hermes-hr create              # 交互式创建Profile
+    hermes-hr clone               # 克隆现有Profile
+    hermes-hr check <name>        # 检查Profile纯净性
+    hermes-hr list                # 列出所有项目
+    hermes-hr version             # 显示版本信息
+
+  示例:
+    hermes-hr create
+    hermes-hr create --name my-bot --app-id cli_xxx --app-secret xxx
+    hermes-hr clone --source old-bot --target new-bot
+    hermes-hr check --name my-bot
+    hermes-hr list
+
+tags:
+  - profile
+  - management
+  - feishu
+  - gateway
+  - systemd
+  - clone
+  - purity
+
+category: Productivity
+
+requirements:
+  - python >= 3.8
+  - pyyaml
+  - requests
+
+files:
+  - src/main.py
+  - src/cli/create_profile.py
+  - src/core/create_mode.py
+  - src/core/clone_mode.py
+  - src/core/purity_check.py
+  - src/core/config_generator.py
+  - src/core/gateway_setup.py
+  - src/core/systemd_service.py
+  - src/core/test_report.py
+  - src/core/project_mgmt.py
+  - src/utils/rollback.py
+  - src/__init__.py
+  - src/cli/__init__.py
+  - src/core/__init__.py
+  - src/utils/__init__.py
+
+dependencies:
+  - Hermes Agent >= 2.0

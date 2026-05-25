@@ -1,0 +1,54 @@
+# ============================================================================
+# HERMES Profile 最小纯净配置模板 (minimal)
+# 用途：创建Profile时直接从模板注入纯净配置，不继承主hermes污染配置
+# 创建时间: {timestamp}
+# ============================================================================
+
+# ── Profile基本信息 ────────────────────────────────────────────────────────
+profile_name: "{profile_name}"
+created_at: "{timestamp}"
+
+# ── 禁止覆盖的关键配置项列表 ─────────────────────────────────────────────
+# Profile无法通过本地config.yaml修改这些配置，强制使用模板值
+protected_configs:
+  - cache_dir
+  - terminal.cwd
+  - plugins.enabled
+  - skills.include
+
+# ── 缓存目录 ──────────────────────────────────────────────────────────────
+# 强制使用Profile独立的缓存目录，防止污染主hermes缓存
+cache_dir: "/home/ubuntu/.hermes/profiles/{profile_name}/cache"
+
+# ── 终端配置 ──────────────────────────────────────────────────────────────
+# 强制使用Profile自己的projects目录，防止访问主hermes文件
+terminal:
+  cwd: "/home/ubuntu/.hermes/profiles/{profile_name}/projects"
+
+# ── 插件配置 ──────────────────────────────────────────────────────────────
+# 禁止随意启用主hermes的插件，约束系统动态控制
+# 自动启用7个HR约束Plugin，确保Profile Gateways受到约束
+plugins:
+  enabled:
+    - hr-path-constraint
+    - hr-skill-constraint
+    - hr-tool-constraint
+    - hr-script-constraint
+    - hr-agents-constraint
+    - hr-memory-constraint
+    - hr-session-constraint
+
+# ── Skill配置 ─────────────────────────────────────────────────────────────
+# 禁止随意包含主hermes的Skill目录，约束系统动态控制
+skills:
+  include: []
+
+# ── Gateway配置 ──────────────────────────────────────────────────────────
+gateway:
+  enabled: true
+  port: 0  # 0 = 自动分配端口
+
+# ── 飞书机器人配置 ───────────────────────────────────────────────────────
+feishu:
+  app_id: "{app_id}"
+  app_secret: "{app_secret}"

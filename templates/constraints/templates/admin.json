@@ -1,0 +1,52 @@
+{
+  "template_name": "admin",
+  "template_description": "管理员Profile模板 — 全权限，仅保留审计日志",
+  "version": "4.4.0",
+  "created_at": "2026-05-21",
+  "enabled": true,
+  "skill_constraints": {
+    "enabled": true,
+    "whitelist": ["*"],
+    "blacklist": []
+  },
+  "path_constraints": {
+    "enabled": true,
+    "allowed_paths": ["/**"],
+    "denied_paths": []
+  },
+  "plugin_constraints": {
+    "enabled": true,
+    "whitelist": ["*"],
+    "blacklist": []
+  },
+  "tool_constraints": {
+    "enabled": true,
+    "whitelist": ["*"],
+    "blacklist": []
+  },
+  "hook_constraints": {
+    "enabled": true,
+    "allowed_hooks": ["*"],
+    "denied_hooks": []
+  },
+  "script_constraints": {
+    "enabled": true,
+    "allowed_paths": ["/**"],
+    "denied_paths": []
+  },
+  "agents_md_constraints": {
+    "enabled": false,
+    "blocked_keys": [],
+    "allow_custom_agents_md": true
+  },
+  "session_constraints": {
+    "enabled": false,
+    "cross_profile_access": true,
+    "allowed_profiles": ["*"]
+  },
+  "memory_constraints": {
+    "enabled": false,
+    "cross_profile_access": true,
+    "allowed_profiles": ["*"]
+  }
+}

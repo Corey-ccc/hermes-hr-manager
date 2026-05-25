@@ -1,0 +1,28 @@
+name: hr-manager-path-constraint
+version: 1.0.0
+description: Hermes人事经理 - 路径访问集中约束Plugin
+author: hermes-hr-manager
+priority: 1000
+
+hooks:
+  - event: pre_tool_call
+    handler: handle_pre_tool_call
+    description: 工具调用前的路径访问校验拦截
+
+config_schema:
+  enabled:
+    type: boolean
+    default: true
+    description: 是否启用路径约束
+  global_allowed_paths:
+    type: array
+    default: ["/tmp/**", "/home/*/projects/**"]
+    description: 全局允许的路径，所有Profile都可访问
+  global_denied_paths:
+    type: array
+    default: []
+    description: 全局禁止的路径，所有Profile都不可访问
+  log_level:
+    type: string
+    default: "info"
+    description: 日志级别（debug/info/warn/error）

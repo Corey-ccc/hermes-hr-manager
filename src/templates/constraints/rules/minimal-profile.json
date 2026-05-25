@@ -1,0 +1,20 @@
+{
+  "name": "minimal",
+  "description": "最小约束配置 - 禁止主hermes专属Skill",
+  "skill_constraints": {
+    "whitelist": [],
+    "blacklist": [
+      "memory-vault",
+      "token-optimize",
+      "hermes-configure"
+    ]
+  },
+  "path_constraints": {
+    "allowed_paths": [],
+    "denied_paths": [
+      "/root/*",
+      "/etc/*"
+    ]
+  },
+  "enabled": true
+}

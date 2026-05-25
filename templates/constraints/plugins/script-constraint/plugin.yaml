@@ -1,0 +1,26 @@
+name: hr-manager-script-constraint
+version: 2.0.0
+description: Hermes人事经理 - 脚本执行集中约束Plugin v2（pre_tool_call模式）
+author: hermes-hr-manager
+priority: 1000
+
+hooks:
+  - event: pre_tool_call
+    handler: handle_pre_tool_call
+    description: 脚本执行前权限校验（按tool_name=execute_code/terminal过滤）
+
+config_schema:
+  enabled:
+    type: boolean
+    default: true
+    description: 是否启用脚本约束
+  allowed_scripts:
+    type: array
+    default: []
+    description: 允许执行的脚本列表（支持通配符）
+  denied_scripts:
+    type: array
+    default: []
+    description: 禁止执行的脚本列表（支持通配符）
+
+dependencies: []

@@ -1,0 +1,1 @@
+"""Hermes HR Manager Plugins"""\n

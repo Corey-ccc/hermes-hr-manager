@@ -1,0 +1,342 @@
+Metadata-Version: 2.4
+Name: hermes-hr-manager
+Version: 4.2.0
+Summary: Hermes HR Manager — Profile 创建与管理工具，主Hermes集中约束系统
+Author: Hermes HR Team
+License: MIT
+Project-URL: Homepage, https://github.com/nousresearch/hermes-hr-manager
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: click>=8.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: requests>=2.28
+Requires-Dist: psutil>=5.9
+
+# Hermes人事经理 v3.3
+
+Hermes Agent Profile 全生命周期管理工具。
+
+---
+
+## ✨ 核心特性
+
+| 特性 | 说明 |
+|------|------|
+| 📋 **表单引导创建** | 交互式创建，分步引导，新手友好 |
+| 🆕 **全新创建模式** | 100%纯净，ca25dc8版本校验，无继承污染 |
+| 📋 **克隆创建模式** | 100%一致复制，MD5校验，端口自动重分配 |
+| 🛡️ **路径安全沙箱** | pre_tool_call真正强制拦截，零Token消耗 |
+| 🚀 **创建后自动启动** | 无需手动操作，创建完成立即可用 |
+| 📦 **唯一预装Skill** | self-improving-agent，从SkillHub官方安装 |
+| 📊 **完整验证框架** | 10项自动验证，纯净性有保障 |
+| 🔄 **事务回滚机制** | 创建失败自动清理，不留中间状态 |
+| 🔥 **白名单热更新** | 修改立即生效，零停机，无需重启 |
+| 📝 **完整审计日志** | 所有文件操作JSON结构化记录 |
+
+---
+
+## 🚀 快速开始
+
+```bash
+# ==============================================
+# 方式1: 全新创建 Profile（推荐，100%纯净）
+# ==============================================
+hr-manager create
+
+# 交互式表单引导：
+#   1. 输入飞书 App ID / App Secret（实时验证）
+#   2. 确认创建信息预览
+#   3. 自动创建 + 部署沙箱 + 启动Gateway
+#   4. 生成完整创建报告
+
+# ==============================================
+# 方式2: 克隆现有 Profile（100%一致复制）
+# ==============================================
+hr-manager clone
+
+# 交互式表单引导：
+#   1. 选择源Profile
+#   2. 输入新的飞书凭证
+#   3. 完整目录复制 + MD5一致性校验
+#   4. 重新分配端口 + 自动启动
+
+# ==============================================
+# 运行时管理
+# ==============================================
+
+# 查看所有 Profile 状态
+hr-manager status
+
+# 查看指定 Profile 状态
+hr-manager status --name my-bot
+
+# 启动/停止/重启
+hr-manager start --name my-bot
+hr-manager stop --name my-bot
+hr-manager restart --name my-bot
+
+# ==============================================
+# 白名单管理（热更新，立即生效）
+# ==============================================
+
+# 查看白名单
+hr-manager paths list my-bot
+
+# 添加白名单路径（立即生效，无需重启）
+hr-manager paths add my-bot /path/to/project
+
+# 移除白名单路径
+hr-manager paths remove my-bot /path/to/remove
+
+# ==============================================
+# 审计日志查询
+# ==============================================
+
+# 查看最近 50 条审计日志
+hr-manager audit my-bot
+
+# 查看最近 100 条审计日志
+hr-manager audit my-bot --limit 100
+
+# ==============================================
+# 其他命令
+# ==============================================
+
+# 列出所有 Profile
+hr-manager list
+
+# 检查 Profile 纯净性
+hr-manager check my-bot
+
+# 显示版本信息
+hr-manager version
+```
+
+---
+
+## 📚 文档
+
+| 文档 | 面向对象 | 说明 |
+|------|---------|------|
+| [用户使用手册](./docs/用户使用手册-v3.2.md) | 普通用户 | 快速上手指南，常见问题解答 |
+| [管理员手册](./docs/管理员手册-v3.2.md) | 系统管理员 | 完整CLI命令参考，故障排查指南 |
+| [v3.2 架构设计](./docs/v3.2-architecture.md) | 开发人员 | 深度技术架构说明，设计决策 |
+| [第三阶段项目需求](./docs/01-create-profile/第三阶段-cli优化阶段-项目需求.md) | 项目成员 | 第三阶段完整需求文档 |
+| [第四阶段项目需求](./docs/第四阶段-主hermes约束-项目需求.md) | 项目成员 | 第四阶段完整需求文档，主hermes集中约束架构 ||
+| [Profile纯净性测试用例](./docs/01-create-profile/Profile纯净性测试用例.md) | 测试人员 | 验证Profile隔离性的完整测试用例 |
+
+---
+
+## 🏗️ 项目阶段
+
+| 阶段 | 状态 | 说明 | 完成时间 |
+|------|------|------|---------|
+| 第一阶段 - 基础功能开发 | ✅ **已完成** | Profile创建、纯净性检查、克隆功能 | 2026-05 |
+| 第二阶段 - 全面检查修改 | ✅ **已完成** | 安全沙箱、验证框架、回滚机制 | 2026-05 |
+| **第三阶段 - CLI优化** | ✅ **已完成** | 表单引导、新建/克隆分离、自动启动 | 2026-05 |
+| **第四阶段 - 主hermes集中约束** | 🔄 **规划中** | Skill可见性约束、路径访问约束、配置继承约束 | 2026-05 |
+
+---
+
+## 🛡️ 安全特性
+
+### 路径强制拦截
+- **触发时机**: pre_tool_call（工具执行前）✅
+- **拦截方式**: 抛出异常，终止执行
+- **零Token消耗**: 纯Python实现，不调用模型API ✅
+
+### 完整审计
+- 所有文件操作 100% 记录
+- JSON结构化日志
+- 包含完整代码内容（execute_code特殊处理）
+
+### 白名单热更新
+- 修改 .env 立即生效
+- 无需重启 Gateway
+- 零停机，用户无感知
+
+### 阻止自动Fallback
+- 空 hooks/ 目录：阻止 Hook 自动继承
+- 空 plugins/ 目录：阻止 Plugin 自动继承
+- skills.disabled 配置：阻止技能自动继承
+- 用户完全掌控 Profile 有什么功能
+
+---
+
+## 📁 项目结构
+
+```
+hermes-hr-manager/
+├── bin/
+│   └── hr-manager                 # CLI入口脚本
+├── src/                           # 核心代码目录
+│   ├── main.py                    # CLI主入口
+│   ├── core/                      # 核心模块
+│   │   ├── create_mode.py         # 全新创建流程编排
+│   │   ├── clone_mode.py          # 克隆创建流程（第三阶段新增）
+│   │   ├── form_engine.py         # 交互式表单引擎（第三阶段新增）
+│   │   ├── config_generator.py    # 配置生成 + 端口自动分配
+│   │   ├── gateway_setup.py       # Gateway配置 + 飞书验证
+│   │   ├── security_sandbox.py    # 安全沙箱部署
+│   │   ├── systemd_service.py     # systemd服务管理
+│   │   ├── verify_framework.py    # 完整验证框架
+│   │   ├── runtime_manager.py     # 运行时状态管理
+│   │   ├── env_writer.py          # .env安全读写
+│   │   ├── purity_check.py        # 纯净性检查
+│   │   └── report_generator.py    # 创建报告生成
+│   ├── cli/                       # CLI子命令模块
+│   │   └── paths_cli.py           # 白名单管理命令
+│   └── utils/                     # 工具模块
+│       ├── config_editor.py       # config.yaml增量修改
+│       ├── port_manager.py        # 端口自动分配
+│       └── rollback.py            # 事务回滚管理器
+├── scripts/hooks/path_sandbox/    # 路径沙箱Hook插件
+│   ├── hook.yaml                  # Hook配置
+│   └── handler.py                 # Hook实现（纯Python，零Token）
+├── docs/                          # 文档目录
+│   ├── v3.2-architecture.md       # v3.2架构设计文档
+│   ├── 用户使用手册-v3.2.md        # 面向用户
+│   ├── 管理员手册-v3.2.md          # 面向管理员
+│   └── 01-create-profile/         # 创建Profile阶段文档
+│       ├── 第一阶段-项目需求.md
+│       ├── 第二阶段-全面检查修改阶段-项目需求.md
+│       └── 第三阶段-cli优化阶段-项目需求.md 👈
+├── reports/                       # 生成的创建报告
+├── 构建进度.json                   # 整体项目进度追踪
+└── README.md                      # 本文件
+```
+
+---
+
+## 🔧 部署路径总览
+
+### 核心代码文件
+
+| 文件 | 部署路径 | 功能 |
+|------|---------|------|
+| form_engine.py | `src/core/form_engine.py` | 交互式表单引擎 |
+| clone_mode.py | `src/core/clone_mode.py` | 克隆创建模式 |
+| create_mode.py | `src/core/create_mode.py` | 全新创建模式 |
+| runtime_manager.py | `src/core/runtime_manager.py` | 运行时管理 |
+| verify_framework.py | `src/core/verify_framework.py` | 验证框架 |
+| security_sandbox.py | `src/core/security_sandbox.py` | 安全沙箱部署 |
+
+### Hook插件文件
+
+| 文件 | 部署路径 | 功能 |
+|------|---------|------|
+| hook.yaml | `~/.hermes/profiles/<name>/hooks/path_sandbox/hook.yaml` | Hook配置 |
+| handler.py | `~/.hermes/profiles/<name>/hooks/path_sandbox/handler.py` | Hook实现 |
+
+### 文档文件
+
+| 文档 | 部署路径 |
+|------|---------|
+| v3.2架构设计文档 | `docs/v3.2-architecture.md` |
+| 第三阶段项目需求 | `docs/01-create-profile/第三阶段-cli优化阶段-项目需求.md` |
+| 用户手册 | `docs/用户使用手册-v3.2.md` |
+| 管理员手册 | `docs/管理员手册-v3.2.md` |
+
+---
+
+## 💡 关键设计原则
+
+### 1. 阻止自动Fallback，不阻止手动安装
+> 用户有权选择 Profile 有什么功能，但没有义务继承不知道的东西。
+> - ✅ 自动：空 hooks/ + 空 plugins/ + skills.disabled
+> - ✅ 手动：用户可以随时安装需要的技能和插件
+
+### 2. 宁可多3ms的IO，也不要多3小时的运维
+> 白名单每次重新读取，牺牲微秒级性能，换取零停机热更新。
+> 对于聊天机器人，3ms延迟完全不可感知，但重启Gateway用户感知明显。
+
+### 3. 诚实胜过虚假的安全感
+> Rice定理证明execute_code无法100%静态拦截，
+> 我们选择：力所能及的拦截 + 100%完整审计日志。
+
+### 4. 零Token消耗是硬要求
+> 安全功能不能带来额外的运行成本，
+> path_sandbox Hook 纯Python实现，**0 tokens/调用**。
+
+---
+
+## 📊 性能指标
+
+| 指标 | 数值 | 说明 |
+|------|------|------|
+| path_sandbox单次Hook耗时 | < 5ms | 平均 2.3ms |
+| path_sandbox内存增量 | < 2MB | 可忽略 |
+| path_sandbox Token消耗 | **0 tokens** | ✅ 完全无消耗 |
+| Profile创建时间 | 15-30秒 | 取决于网络 |
+| 白名单更新生效时间 | < 1秒 | 零停机热更新 |
+
+---
+
+## 🐛 故障排查
+
+### 问题1: 创建后 Gateway 无法启动
+
+**排查步骤**:
+```bash
+# 1. 查看systemd日志
+sudo journalctl -u hermes-gateway-<name> -f
+
+# 2. 检查飞书配置
+cat ~/.hermes/profiles/<name>/.env
+
+# 3. 验证端口是否被占用
+netstat -tlnp | grep <port>
+
+# 4. 手动启动查看错误
+hermes --profile <name> gateway run
+```
+
+### 问题2: 路径访问被意外拦截
+
+**排查步骤**:
+```bash
+# 1. 查看当前白名单
+hr-manager paths list <name>
+
+# 2. 检查路径是否为符号链接
+ls -la /path/to/check
+
+# 3. 查看审计日志，确认实际检查的路径
+hr-manager audit <name> --limit 10
+
+# 4. 添加白名单（立即生效）
+hr-manager paths add <name> /actual/resolved/path
+```
+
+### 问题3: 技能无法自动安装
+
+**排查步骤**:
+```bash
+# 1. 检查网络连接
+ping skillhub.hermes-agent.dev
+
+# 2. 手动安装
+hermes --profile <name> skills install self-improving-agent
+
+# 3. 检查skills目录
+ls -la ~/.hermes/profiles/<name>/skills/
+```
+
+---
+
+## 📄 许可证
+
+Hermes人事经理 - Hermes Agent Profile 全生命周期管理工具
+
+本项目遵循 Hermes Agent 项目的许可证。
+
+---
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+---
+
+**版本**: v3.3
+**最后更新**: 2026-05-20

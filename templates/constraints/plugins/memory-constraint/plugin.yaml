@@ -1,0 +1,28 @@
+name: hr-manager-memory-constraint
+version: 2.0.0
+description: Hermes人事经理 - 跨Profile记忆隔离约束Plugin v2（pre_tool_call模式）
+author: hermes-hr-manager
+priority: 1000
+
+hooks:
+  - event: pre_tool_call
+    handler: handle_pre_tool_call
+    description: 跨Profile记忆访问权限校验（按tool_name=memory过滤）
+
+config_schema:
+  enabled:
+    type: boolean
+    default: true
+    description: 是否启用记忆约束
+  cross_profile_access:
+    type: boolean
+    default: false
+    description: 是否允许跨Profile记忆访问
+  allowed_profiles:
+    type: array
+    items:
+      type: string
+    default: []
+    description: 允许跨Profile访问的目标Profile列表
+
+dependencies: []

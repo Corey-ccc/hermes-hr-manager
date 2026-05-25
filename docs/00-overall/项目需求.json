@@ -1,0 +1,21 @@
+{
+  "project": "hermes-hr-manager v3.3",
+  "version": "3.3.1",
+  "update_time": "2026-05-20T13:46:46.395399",
+  "核心设计原则": "阻止自动fallback，不阻止手动安装",
+  "安全沙箱": {
+    "已修复问题": [
+      "1. 删除主Hermes的path-sandbox Plugin，避免双重沙箱导致的验证混淆",
+      "2. 调整deploy_all执行顺序：先空覆盖，再安装Plugin/Skill（确保path-sandbox不被空覆盖破坏）",
+      "3. 修复Skill空覆盖机制：添加空skill.yaml + .disabled标记（Hermes能读取，hr-manager能识别空覆盖）",
+      "4. 修复self-improving-agent安装逻辑：检查.disabled标记，存在则跳过（不覆盖手动安装）"
+    ],
+    "空覆盖目录排除": [
+      "path-sandbox"
+    ],
+    "污染性Skill": [
+      "self-improving-agent"
+    ]
+  },
+  "文档更新顺序": "需求 → 设计 → 计划 → 代码 → 进度 → 报告"
+}

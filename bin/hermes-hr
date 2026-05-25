@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""
+Hermes HR Manager 启动脚本
+
+用法:
+  ./bin/hermes-hr create          # 交互式创建Profile
+  ./bin/hermes-hr clone           # 克隆现有Profile
+  ./bin/hermes-hr check <name>    # 检查Profile纯净性
+  ./bin/hermes-hr list            # 列出所有项目
+  ./bin/hermes-hr version         # 显示版本信息
+
+部署路径: /home/ubuntu/projects/hermes-hr-manager/bin/hermes-hr
+"""
+
+import sys
+from pathlib import Path
+
+# 添加项目根目录到Python路径
+# 使用 resolve() 确保通过软链接执行时也能正确找到项目根目录
+project_root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(project_root))
+
+# 导入并运行主函数
+from src.main import main
+
+if __name__ == "__main__":
+    main()

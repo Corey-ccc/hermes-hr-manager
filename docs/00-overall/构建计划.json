@@ -1,0 +1,91 @@
+{
+  "project": "hermes-hr-manager",
+  "version": "4.4.0",
+  "update_time": "2026-05-22T14:42:00",
+  "phases": [
+    {
+      "phase": "安全沙箱紧急修复（v3.3.1）",
+      "status": "completed",
+      "tasks": [
+        {
+          "id": "fix-1",
+          "name": "删除主Hermes的path-sandbox Plugin",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/.hermes/plugins/path-sandbox"
+        },
+        {
+          "id": "fix-2",
+          "name": "调整deploy_all执行顺序",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/projects/hermes-hr-manager/src/core/security_sandbox.py"
+        },
+        {
+          "id": "fix-3",
+          "name": "修复Skill空覆盖机制",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/projects/hermes-hr-manager/src/core/security_sandbox.py"
+        },
+        {
+          "id": "fix-4",
+          "name": "修复self-improving-agent安装逻辑",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/projects/hermes-hr-manager/src/core/security_sandbox.py"
+        }
+      ]
+    },
+    {
+      "phase": "第四阶段-主hermes约束系统（P0-P1修复）",
+      "status": "in_progress",
+      "tasks": [
+        {
+          "id": "P0-1",
+          "name": "约束模板JSON补齐9种约束类型",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/.hermes/constraints/templates/"
+        },
+        {
+          "id": "P0-2",
+          "name": "Plugin侧7种约束拦截器扩展",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/.hermes/hooks/hr-constraint-hook/handler.py"
+        },
+        {
+          "id": "P0-3",
+          "name": "Skill约束改为pre_skill_load拦截",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/.hermes/plugins/hr-skill-constraint/"
+        },
+        {
+          "id": "P1-1",
+          "name": "QuotaManager + quota CLI",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/projects/hermes-hr-manager/src/core/quota_manager.py"
+        },
+        {
+          "id": "P1-2",
+          "name": "交互式约束管理界面 (constraints manage)",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/projects/hermes-hr-manager/src/cli/constraints_cli.py"
+        },
+        {
+          "id": "P1-3",
+          "name": "Profile详情展示增强 (profile_manager.py)",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/projects/hermes-hr-manager/src/core/profile_manager.py"
+        },
+        {
+          "id": "P1-4",
+          "name": "R4.3.4定时配置完整性校验cron",
+          "status": "completed",
+          "deploy_path": "/home/ubuntu/.hermes/scripts/config_integrity_cron.py"
+        },
+        {
+          "id": "P1-5",
+          "name": "审计日志导出+归档",
+          "status": "pending",
+          "deploy_path": ""
+        }
+      ]
+    }
+  ]
+}

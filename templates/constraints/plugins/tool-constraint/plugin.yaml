@@ -1,0 +1,34 @@
+name: hr-manager-tool-constraint
+version: 2.0.0
+description: Hermes人事经理 - 工具调用集中约束Plugin v2（pre_tool_call模式）
+author: hermes-hr-manager
+priority: 1000
+
+hooks:
+  - event: pre_tool_call
+    handler: handle_pre_tool_call
+    description: 工具调用前的权限校验（按tool_name过滤）
+
+config_schema:
+  enabled:
+    type: boolean
+    default: true
+    description: 是否启用工具约束
+  allowed_tools:
+    type: array
+    default: []
+    description: 允许的工具列表（空=无限制）
+  denied_tools:
+    type: array
+    default: []
+    description: 禁止的工具列表
+  global_allowed_tools:
+    type: array
+    default: []
+    description: 全局允许的工具（所有Profile）
+  global_denied_tools:
+    type: array
+    default: []
+    description: 全局禁止的工具（所有Profile）
+
+dependencies: []

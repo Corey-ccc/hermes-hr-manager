@@ -1,0 +1,64 @@
+# ============================================================================
+# HERMES Profile 受限配置模板 (restricted)
+# 用途：最严格的安全配置，仅允许最基本的操作
+# 创建时间: {timestamp}
+# ============================================================================
+
+# ── Profile基本信息 ────────────────────────────────────────────────────────
+profile_name: "{profile_name}"
+created_at: "{timestamp}"
+
+# ── 禁止覆盖的关键配置项列表（最严格） ─────────────────────────────────
+protected_configs:
+  - cache_dir
+  - terminal.cwd
+  - plugins.enabled
+  - skills.include
+  - gateway.port
+  - terminal.allowed_tools
+  - platforms.enabled
+
+# ── 缓存目录 ──────────────────────────────────────────────────────────────
+cache_dir: "/home/ubuntu/.hermes/profiles/{profile_name}/cache"
+
+# ── 终端配置 ──────────────────────────────────────────────────────────────
+terminal:
+  cwd: "/home/ubuntu/.hermes/profiles/{profile_name}/projects"
+  allowed_tools:
+    - terminal
+    - read_file
+    - write_file
+    - search_files
+
+# ── 插件配置 ──────────────────────────────────────────────────────────────
+# 自动启用7个HR约束Plugin，确保Profile Gateways受到约束
+plugins:
+  enabled:
+    - hr-path-constraint
+    - hr-skill-constraint
+    - hr-tool-constraint
+    - hr-script-constraint
+    - hr-agents-constraint
+    - hr-memory-constraint
+    - hr-session-constraint
+
+# ── Skill配置 ─────────────────────────────────────────────────────────────
+skills:
+  include: []
+
+# ── Gateway配置 ──────────────────────────────────────────────────────────
+gateway:
+  enabled: true
+  port: 0
+  allowed_models:
+    - "openai/gpt-4o-mini"
+
+# ── 飞书机器人配置 ───────────────────────────────────────────────────────
+feishu:
+  app_id: "{app_id}"
+  app_secret: "{app_secret}"
+
+# ── 网络限制 ────────────────────────────────────────────────────────────
+network:
+  allow_external: false
+  allowed_domains: []

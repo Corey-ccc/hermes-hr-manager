@@ -1,0 +1,82 @@
+{
+  "profile_name": "{profile_name}",
+  "created_at": "{created_at}",
+  "updated_at": "{updated_at}",
+  "template": "default",
+  "enabled": true,
+  "skill_constraints": {
+    "enabled": true,
+    "whitelist": [
+      "hermes-hr-manager"
+    ],
+    "blacklist": [
+      "memory-vault",
+      "token-optimize"
+    ]
+  },
+  "path_constraints": {
+    "enabled": true,
+    "allowed_paths": [
+      "/home/*/.hermes/profiles/{profile_name}/**",
+      "/home/*/projects/{profile_name}/**"
+    ],
+    "denied_paths": []
+  },
+  "plugin_constraints": {
+    "enabled": true,
+    "whitelist": [],
+    "blacklist": [
+      "memory-vault-plugin",
+      "token-optimize-plugin"
+    ]
+  },
+  "tool_constraints": {
+    "enabled": true,
+    "allowed_tools": [],
+    "denied_tools": [
+      "delegate_task",
+      "memory",
+      "send_message"
+    ]
+  },
+  "hook_constraints": {
+    "enabled": true,
+    "allowed_hooks": [
+      "agent-start",
+      "agent-end",
+      "agent-step"
+    ],
+    "denied_hooks": [
+      "pre_tool_call",
+      "config-load"
+    ]
+  },
+  "script_constraints": {
+    "enabled": true,
+    "allowed_scripts": [
+      "scripts/*",
+      "src/*"
+    ],
+    "denied_scripts": [
+      "/home/ubuntu/.hermes/scripts/*"
+    ]
+  },
+  "agents_constraints": {
+    "enabled": true,
+    "blocked_keys": [
+      "constraint_manager",
+      "skip_constraint_check"
+    ],
+    "allow_custom_agents_md": true
+  },
+  "session_constraints": {
+    "enabled": true,
+    "cross_profile_access": false,
+    "allowed_profiles": []
+  },
+  "memory_constraints": {
+    "enabled": true,
+    "cross_profile_access": false,
+    "allowed_profiles": []
+  }
+}

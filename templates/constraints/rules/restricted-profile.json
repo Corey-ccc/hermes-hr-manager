@@ -1,0 +1,98 @@
+{
+  "name": "restricted",
+  "description": "受限制约束模板 — 严格路径限制，仅预装Skill，禁用敏感工具",
+  "version": "4.4.5",
+  "enabled": true,
+  "skill_constraints": {
+    "enabled": true,
+    "whitelist": [
+      "self-improving-agent"
+    ],
+    "blacklist": [
+      "memory-vault",
+      "token-optimize",
+      "hermes-configure",
+      "dogfood",
+      "godmode",
+      "podman"
+    ]
+  },
+  "path_constraints": {
+    "enabled": true,
+    "allowed_paths": [
+      "~/.hermes/profiles/<profile_name>/**",
+      "~/.hermes/profiles/<profile_name>/.env"
+    ],
+    "denied_paths": [
+      "/root/*",
+      "/etc/*",
+      "/home/ubuntu/.hermes/**",
+      "/home/ubuntu/.hermes/config.yaml",
+      "/home/ubuntu/projects/hermes-hr-manager/**"
+    ]
+  },
+  "plugin_constraints": {
+    "enabled": true,
+    "whitelist": [],
+    "blacklist": [
+      "memory-vault-plugin",
+      "token-optimize-plugin"
+    ]
+  },
+  "tool_constraints": {
+    "enabled": true,
+    "allowed_tools": [],
+    "denied_tools": [
+      "delegate_task",
+      "memory",
+      "send_message",
+      "browser_vision",
+      "cronjob",
+      "process"
+    ]
+  },
+  "hook_constraints": {
+    "enabled": true,
+    "allowed_hooks": [
+      "agent-start",
+      "agent-end",
+      "agent-step"
+    ],
+    "denied_hooks": [
+      "pre_tool_call",
+      "post_tool_call",
+      "skill-load",
+      "config-load"
+    ]
+  },
+  "script_constraints": {
+    "enabled": true,
+    "allowed_scripts": [
+      "scripts/*"
+    ],
+    "denied_scripts": [
+      "/home/ubuntu/.hermes/scripts/*",
+      "/usr/local/bin/*",
+      "/usr/bin/*"
+    ]
+  },
+  "agents_constraints": {
+    "enabled": true,
+    "blocked_keys": [
+      "constraint_manager",
+      "skip_constraint_check",
+      "dangerous_permissions"
+    ],
+    "allow_custom_agents_md": false
+  },
+  "session_constraints": {
+    "enabled": true,
+    "cross_profile_access": false,
+    "allowed_profiles": []
+  },
+  "memory_constraints": {
+    "enabled": true,
+    "cross_profile_access": false,
+    "allowed_profiles": []
+  }
+}

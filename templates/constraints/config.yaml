@@ -1,0 +1,14 @@
+path_constraint:
+  dry_run: false
+  enabled: true
+  global_allowed_paths:
+  - /tmp/**
+  - /home/*/projects/**
+  global_denied_paths: []
+  log_level: info
+skill_constraint:
+  dry_run: false
+  enabled: true
+  global_skill_whitelist:
+  - self-improving-agent
+  log_level: info

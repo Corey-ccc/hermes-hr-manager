@@ -1,0 +1,57 @@
+{
+  "name": "admin",
+  "description": "管理员权限约束模板 — 完全开放，仅禁止最危险操作",
+  "version": "4.4.1",
+  "enabled": true,
+  "skill_constraints": {
+    "enabled": true,
+    "whitelist": [],
+    "blacklist": []
+  },
+  "path_constraints": {
+    "enabled": true,
+    "allowed_paths": [
+      "/**"
+    ],
+    "denied_paths": []
+  },
+  "plugin_constraints": {
+    "enabled": true,
+    "whitelist": [],
+    "blacklist": []
+  },
+  "tool_constraints": {
+    "enabled": true,
+    "allowed_tools": [],
+    "denied_tools": []
+  },
+  "hook_constraints": {
+    "enabled": true,
+    "allowed_hooks": [
+      "agent-start",
+      "agent-end",
+      "agent-step"
+    ],
+    "denied_hooks": []
+  },
+  "script_constraints": {
+    "enabled": true,
+    "allowed_scripts": [],
+    "denied_scripts": []
+  },
+  "agents_constraints": {
+    "enabled": true,
+    "blocked_keys": [],
+    "allow_custom_agents_md": true
+  },
+  "session_constraints": {
+    "enabled": true,
+    "cross_profile_access": true,
+    "allowed_profiles": []
+  },
+  "memory_constraints": {
+    "enabled": true,
+    "cross_profile_access": true,
+    "allowed_profiles": []
+  }
+}

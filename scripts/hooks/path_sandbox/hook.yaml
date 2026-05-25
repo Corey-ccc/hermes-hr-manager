@@ -1,0 +1,22 @@
+name: path_sandbox
+version: "1.0.0"
+description: "路径沙箱 - 强制拦截白名单外的文件系统访问"
+author: "HR-Manager Team"
+priority: 100
+
+hooks:
+  pre_tool_call:
+    handler: handler.pre_tool_call
+    enabled: true
+  
+  post_tool_call:
+    handler: handler.post_tool_call
+    enabled: true
+
+config:
+  log_path: "logs/path_sandbox.log"
+  default_mode: "enforce"
+  allowed_paths: []
+  block_terminal: true
+  block_execute_code: true
+  log_all_executions: true

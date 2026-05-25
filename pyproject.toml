@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-hr-manager"
+version = "4.7.1"
+description = "Hermes HR Manager — Profile 创建与管理工具，主Hermes集中约束系统"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "Hermes HR Team"}
+]
+
+dependencies = [
+    "click>=8.0",
+    "pyyaml>=6.0",
+    "requests>=2.28",
+    "psutil>=5.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/nousresearch/hermes-hr-manager"
+
+[project.scripts]
+hermes-hr = "src.main:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+src = ["**/*"]

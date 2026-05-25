@@ -1,0 +1,40 @@
+{
+  "version": "4.4.1",
+  "enabled": true,
+  "global_allowed_paths": [
+    "/home/*/projects/**"
+  ],
+  "global_denied_paths": [
+    "/etc/**",
+    "/boot/**",
+    "/root/**",
+    "/home/*/.ssh/**",
+    "/home/*/.gnupg/**",
+    "/sys/**",
+    "/proc/**",
+    "/home/*/.hermes/**"
+  ],
+  "global_skill_whitelist": [
+    "self-improving-agent"
+  ],
+  "global_allowed_tools": [],
+  "global_denied_tools": [
+    "delegate_task"
+  ],
+  "global_allowed_scripts": [
+    "scripts/*"
+  ],
+  "global_denied_scripts": [
+    "/usr/local/bin/*",
+    "/usr/bin/*"
+  ],
+  "global_blocked_agents_keys": [
+    "constraint_manager",
+    "skip_constraint_check",
+    "dangerous_permissions"
+  ],
+  "global_cross_session_access": false,
+  "global_cross_memory_access": false,
+  "auto_apply_to_new_profiles": true,
+  "default_template": "default.json"
+}

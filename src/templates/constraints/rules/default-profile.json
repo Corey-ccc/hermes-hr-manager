@@ -1,0 +1,24 @@
+{
+  "profile_name": "{{profile_name}}",
+  "created_at": "{{created_at}}",
+  "updated_at": "{{updated_at}}",
+  "template": "default",
+  "skill_constraints": {
+    "enabled": true,
+    "whitelist": [
+      "hermes-hr-manager"
+    ],
+    "blacklist": [
+      "memory-vault",
+      "token-optimize"
+    ]
+  },
+  "path_constraints": {
+    "enabled": true,
+    "allowed_paths": [
+      "/home/*/.hermes/profiles/{profile_name}/**",
+      "/home/*/projects/{profile_name}/**"
+    ],
+    "denied_paths": []
+  }
+}

@@ -1,0 +1,61 @@
+# ============================================================================
+# HERMES Profile 标准开发配置模板 (standard)
+# 用途：平衡安全与灵活性，推荐大多数场景使用
+# 创建时间: {timestamp}
+# ============================================================================
+
+# ── Profile基本信息 ────────────────────────────────────────────────────────
+profile_name: "{profile_name}"
+created_at: "{timestamp}"
+
+# ── 禁止覆盖的关键配置项列表 ─────────────────────────────────────────────
+protected_configs:
+  - cache_dir
+  - terminal.cwd
+  - plugins.enabled
+  - skills.include
+
+# ── 缓存目录 ──────────────────────────────────────────────────────────────
+cache_dir: "/home/ubuntu/.hermes/profiles/{profile_name}/cache"
+
+# ── 终端配置 ──────────────────────────────────────────────────────────────
+terminal:
+  cwd: "/home/ubuntu/.hermes/profiles/{profile_name}/projects"
+
+# ── 插件配置 ──────────────────────────────────────────────────────────────
+# 自动启用7个HR约束Plugin，确保Profile Gateways受到约束
+plugins:
+  enabled:
+    - hr-path-constraint
+    - hr-skill-constraint
+    - hr-tool-constraint
+    - hr-script-constraint
+    - hr-agents-constraint
+    - hr-memory-constraint
+    - hr-session-constraint
+
+# ── Skill配置 ─────────────────────────────────────────────────────────────
+skills:
+  include: []
+
+# ── 项目目录 ────────────────────────────────────────────────────────────
+# 标准Profile可以访问自己的工作项目目录
+projects_dir: "/home/ubuntu/projects/{profile_name}"
+
+# ── Gateway配置 ──────────────────────────────────────────────────────────
+gateway:
+  enabled: true
+  port: 0
+  allowed_models:
+    - "openai/*"
+    - "anthropic/*"
+
+# ── 飞书机器人配置 ───────────────────────────────────────────────────────
+feishu:
+  app_id: "{app_id}"
+  app_secret: "{app_secret}"
+
+# ── 平台配置 ─────────────────────────────────────────────────────────────
+platforms:
+  enabled:
+    - feishu
